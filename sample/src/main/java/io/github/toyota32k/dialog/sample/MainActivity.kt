@@ -38,6 +38,7 @@ import io.github.toyota32k.dialog.task.showConfirmMessageBox
 import io.github.toyota32k.dialog.task.showDialog
 import io.github.toyota32k.dialog.task.showYesNoMessageBox
 import io.github.toyota32k.logger.UtLogConfig
+import io.github.toyota32k.utils.UtLib
 import kotlinx.coroutines.flow.MutableStateFlow
 
 class MainActivity : UtMortalActivity(), IUtActivityBrokerStoreProvider {
@@ -164,6 +165,7 @@ class MainActivity : UtMortalActivity(), IUtActivityBrokerStoreProvider {
         controls = ActivityMainBinding.inflate(layoutInflater)
         setContentView(controls.root)
 
+        UtLib.initialize(application)
         UtLogConfig.logLevel = 2 // Log.VERBOSE
 //        UtDialogConfig.showInDialogModeAsDefault = true
 //        UtDialogConfig.solidBackgroundOnPhone = true

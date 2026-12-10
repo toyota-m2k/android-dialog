@@ -1,6 +1,6 @@
 [versions]
 #plugins
-agp = "9.4.0"
+agp = "9.5.3"
 #kotlin = "2.4.10"   # org.jetbrains.kotlin.android で kotlin のバージョンを明示的に指定する。
 
 #libraries
