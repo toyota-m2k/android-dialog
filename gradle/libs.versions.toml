@@ -6,7 +6,7 @@ agp = "9.5.3"
 #libraries
 coreKtx = "1.19.1"
 appcompat = "1.8.0"
-kotlinReflect = "2.3.21"        # AGP 9.4.0 では、2.3.21 が上限
+kotlinReflect = "2.3.21"        # AGP 9.5.3 (内蔵Kotlinコンパイラ 2.2.0) では、metadata 2.3.0 (= 2.3.x) が上限
 lifecycleRuntimeKtx = "2.11.1"
 lifecycleViewnodelKtxVersion = "2.11.1"
 lifecycleLivedataKtx = "2.11.1"
