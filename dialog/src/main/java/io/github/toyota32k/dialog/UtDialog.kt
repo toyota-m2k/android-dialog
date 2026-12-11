@@ -30,6 +30,7 @@ import android.view.animation.DecelerateInterpolator
 import android.view.inputmethod.InputMethodManager
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.ImageButton
 import android.widget.ListView
 import android.widget.ProgressBar
 import android.widget.ScrollView
@@ -152,6 +153,13 @@ abstract class UtDialog: UtDialogBase() {
      */
     var noFooter: Boolean by bundle.booleanFalse
 
+    /**
+     * Windowsスタイルのクローズボタン（タイトルバー右端の×ボタン）を使用するか？
+     * 通常は、noFooter=true とともに使用する。
+     * true: 使用する
+     * false 使用しない（デフォルト）
+     */
+    var useCompactCloseButton: Boolean by bundle.booleanFalse
 
     /**
      * ビルトインボタン(ok/cancelなど）を非表示(BuiltInButton.NONE)にしたとき、そのボタンの領域をなくすか、見えないがそこにあるものとしてレンダリングするか？
@@ -1029,6 +1037,8 @@ abstract class UtDialog: UtDialogBase() {
     val hasOptionButton: Boolean get() = optionButton != null
     lateinit var progressRingOnTitleBar: ProgressBar
         private set
+    lateinit var compactCloseButton: ImageButton
+        private set
 
     lateinit var rootView: ViewGroup              // 全画面を覆う透過の背景となるダイアログのルート：
         protected set
@@ -1349,6 +1359,7 @@ abstract class UtDialog: UtDialogBase() {
             leftButton = rootView.findViewById(R.id.left_button)
             rightButton = rootView.findViewById(R.id.right_button)
             optionButton = rootView.findViewById(if(optionButtonWithAccent) R.id.option_button_accent else R.id.option_button_no_accent)
+            compactCloseButton = rootView.findViewById(R.id.compact_close_button)
             titleView = rootView.findViewById(R.id.dialog_title)
             progressRingOnTitleBar = rootView.findViewById(R.id.progress_on_title_bar)
             dialogView = rootView.findViewById(R.id.dialog_view)
@@ -1375,6 +1386,10 @@ abstract class UtDialog: UtDialogBase() {
             bodyContainer.visibility = View.VISIBLE
             leftButton.setOnClickListener(this::onLeftButtonTapped)
             rightButton.setOnClickListener(this::onRightButtonTapped)
+            if (useCompactCloseButton) {
+                compactCloseButton.visibility = View.VISIBLE
+                compactCloseButton.setOnClickListener(this::onCloseButtonTapped)
+            }
 
             rootView.setOnClickListener(this@UtDialog::onBackgroundTapped)
             updateLeftButton()
@@ -1760,7 +1775,9 @@ abstract class UtDialog: UtDialogBase() {
             onNegative()
         }
     }
-
+    protected open fun onCloseButtonTapped(view:View) {
+        onNegative()
+    }
     /**
      * ネガティブボタンがタップされた。
      */

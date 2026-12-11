@@ -41,7 +41,7 @@
         android:background="@drawable/dlg_background"
         >
         <!-- ヘッダー（ボタン＋タイトル）領域 -->
-        <FrameLayout
+        <LinearLayout
             android:id="@+id/header"
             android:layout_width="0dp"
             android:layout_height="@dimen/dlg_header_height"
@@ -50,39 +50,50 @@
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
             android:gravity="center"
+            android:paddingStart="8dp"
             >
             <io.github.toyota32k.viewex.library.Viewbox
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
+                android:layout_weight="1"
                 >
                 <LinearLayout
                     android:orientation="horizontal"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:gravity="center"
-                    android:layout_gravity="center|center_horizontal"
+                    android:layout_gravity="center|start"
                     >
+                    <TextView
+                        android:id="@+id/dialog_title"
+                        style="@style/dlg_title_style"
+                        tools:text="設定"/>
                     <ProgressBar
                         android:id="@+id/progress_on_title_bar"
-                        android:layout_width="20dp"
-                        android:layout_height="16dp"
+                        android:layout_marginStart="4dp"
+                        android:layout_marginTop="1dp"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
                         android:visibility="invisible"
                         tools:visibility="visible"
                         style="?android:attr/progressBarStyleSmall"
                         android:indeterminateTint="?attr/color_dlg_title_progress"
                         />
-                    <TextView
-                        android:id="@+id/dialog_title"
-                        style="@style/dlg_title_style"
-                        tools:text="設定"/>
-                    <Space
-                        android:layout_width="20dp"
-                        android:layout_height="match_parent"/>
 
                 </LinearLayout>
             </io.github.toyota32k.viewex.library.Viewbox>
-        </FrameLayout>
+            <ImageButton
+                android:id="@+id/compact_close_button"
+                style="@style/dlg_compact_close_button_style"
+                android:contentDescription="@string/ut_dialog_close"
+                app:srcCompat="@drawable/ic_dlg_close"
+                android:background="?attr/selectableItemBackground"
+                android:layout_gravity="end"
+                android:visibility="gone"
+                tools:visibility="visible"
+                />
+        </LinearLayout>
 
         <!-- ヘッダーとボディのセパレータ（legacyとの互換のために残しているが非表示) -->
         <View
