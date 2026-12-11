@@ -2,7 +2,7 @@
 <resources>
     <dimen name="dlg_button_corner_radius">2dp</dimen>
     <dimen name="dlg_button_border_thickness">2dp</dimen>
-    <dimen name="dlg_header_height">32dp</dimen>
+    <dimen name="dlg_header_height">36dp</dimen>
     <dimen name="dlg_header_button_height">24dp</dimen>
     <dimen name="dlg_header_button_horz_margin">12dp</dimen>
     <dimen name="dlg_content_margin_top">12dp</dimen>

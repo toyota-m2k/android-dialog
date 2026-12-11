@@ -25,8 +25,8 @@ class CustomHeightDialog : UtDialogEx() {
         title="Custom Dialog"
         heightOption = HeightOption.CUSTOM
         widthOption = WidthOption.LIMIT(400)
-        leftButtonType = ButtonType.CANCEL
-        rightButtonType = ButtonType.DONE
+        noFooter = true
+        useCompactCloseButton = true
         enableFocusManagement().autoRegister()
     }
 
