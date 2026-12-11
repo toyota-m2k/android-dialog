@@ -16,7 +16,7 @@ dependencyResolutionManagement {
 }
 
 rootProject.name = "utdialog"
-include(":sample")
+include(":dialog")
 if (System.getenv("JITPACK") == null) {
-    include(":dialog")
+    include(":sample")
 }
